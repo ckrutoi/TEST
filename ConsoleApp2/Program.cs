@@ -95,13 +95,17 @@ namespace test
                             indexs.Add(Convert.ToInt32(str));
                             break;
                         }
-                        str = GetAnswerNumder(0, questions.Count);
+                        str = GetAnswerNumder(0, questions.Count - 1);
                     }
                 }
                 indexs.Sort();
                 for (int i = indexs.Count - 1; i >= 0; i--)
                 {
                     questions.RemoveAt(indexs[i]);
+                }
+                for (int i = indexs.Count - 1; i >= 0; i--)
+                {
+                    answers.RemoveAt(indexs[i]);
                 }
                 File.WriteAllText("test.txt", answers.Count + "\n");
                 File.AppendAllLines("test.txt", questions);
@@ -186,6 +190,10 @@ namespace test
             {
                 answer = Console.ReadLine();
                 int count = 0;
+                if (answer[0] == '-')
+                {
+                    count++;
+                }
                 for (int i = 0; i < answer.Length; i++)
                 {
                     if (answer[i] >= '0' && answer[i] <= '9')
@@ -195,7 +203,7 @@ namespace test
                 }
                 if (count == answer.Length)
                 {
-                    if (Convert.ToInt32(answer) >= L || Convert.ToInt32(answer) <= R)
+                    if (Convert.ToInt32(answer) >= L && Convert.ToInt32(answer) <= R)
                     {
                         break;
                     }
@@ -244,3 +252,4 @@ namespace test
         }
     }
 }
+//67_52
